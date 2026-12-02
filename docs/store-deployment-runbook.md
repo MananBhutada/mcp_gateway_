@@ -16,10 +16,10 @@ k3d version
 ## Validate chart first
 
 ```powershell
-helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
-helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
-helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
-helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
+helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
+helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
+helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
+helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
 ```
 
 Inspect Secret references, PVCs, Ingress and NetworkPolicies in rendered output. Do not proceed if lint/render fails.
@@ -42,10 +42,10 @@ If PowerShell cannot run the shell script, use Git Bash or WSL. Confirm the expe
 Add these entries to the Windows hosts file as administrator if needed:
 
 ```text
-127.0.0.1 store.urumi.local dashboard.urumi.local
+127.0.0.1 store.MCP Gateway.local dashboard.MCP Gateway.local
 ```
 
-Open `http://store.urumi.local` and `http://dashboard.urumi.local`.
+Open `http://store.MCP Gateway.local` and `http://dashboard.MCP Gateway.local`.
 
 ## Verify store behavior
 
