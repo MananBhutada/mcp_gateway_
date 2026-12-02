@@ -1,4 +1,4 @@
-# Demo video script — Urumi MCP Gateway
+# Demo video script — MCP Gateway MCP Gateway
 
 **Target:** a concise, evidence-led walkthrough of the assignment deliverables. Walk through the completed assignment implementation in the local demo environment. Do not expose API keys, provider keys, passwords, or customer personal data.
 
@@ -24,14 +24,14 @@ Show the gateway, dashboard, Woo MCP, Weather MCP, Currency MCP, WordPress, MySQ
 
 ## 3. Show the store
 
-- Open `http://store.urumi.local`.
+- Open `http://store.MCP Gateway.local`.
 - Show a published demo product.
 - If checkout is working, complete a test-only Cash on Delivery checkout and verify the order in wp-admin.
 - Show the storefront/order workflow and persistence procedure from the acceptance guide.
 
 ## 4. Show dashboard and MCP aggregation
 
-- Open `http://dashboard.urumi.local` and sign in with a valid **Urumi Gateway API key** (this is different from the OpenRouter/provider API key).
+- Open `http://dashboard.MCP Gateway.local` and sign in with a valid **MCP Gateway Gateway API key** (this is different from the OpenRouter/provider API key).
 - Show server status and namespaced tools for WooCommerce, Weather and Currency.
 - Connect MCP Inspector or another MCP client to the single gateway `/mcp` endpoint with a disposable member key.
 - Run a harmless read operation first, such as listing products or orders.
