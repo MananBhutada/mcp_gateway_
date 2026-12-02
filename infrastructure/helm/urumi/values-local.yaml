@@ -2,8 +2,8 @@
 appEnv: development
 ingress:
   className: traefik
-  storeHost: store.MCP Gateway.local
-  dashboardHost: dashboard.MCP Gateway.local
+  storeHost: store.urumi.local
+  dashboardHost: dashboard.urumi.local
 llm:
   baseUrl: https://openrouter.ai/api/v1
   model: openrouter/free

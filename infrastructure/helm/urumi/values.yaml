@@ -1,15 +1,15 @@
 images:
-  gateway: MCP Gateway/gateway:latest
-  dashboard: MCP Gateway/dashboard:latest
-  wooMcp: MCP Gateway/woo-mcp:latest
-  weatherMcp: MCP Gateway/weather-mcp:latest
-  currencyMcp: MCP Gateway/currency-mcp:latest
+  gateway: urumi/gateway:latest
+  dashboard: urumi/dashboard:latest
+  wooMcp: urumi/woo-mcp:latest
+  weatherMcp: urumi/weather-mcp:latest
+  currencyMcp: urumi/currency-mcp:latest
   pullPolicy: IfNotPresent
 appEnv: development
 ingress:
   className: traefik
-  storeHost: store.MCP Gateway.local
-  dashboardHost: dashboard.MCP Gateway.local
+  storeHost: store.urumi.local
+  dashboardHost: dashboard.urumi.local
   tlsSecret: ""
 wordpress:
   # Use https when TLS is terminated at the Ingress in production.

@@ -2,9 +2,9 @@ import json
 import os
 
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./gateway.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./urumi.db")
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")  # development fallback only
-BOOTSTRAP_ADMIN_EMAIL = os.getenv("BOOTSTRAP_ADMIN_EMAIL", "admin@gateway.local")
+BOOTSTRAP_ADMIN_EMAIL = os.getenv("BOOTSTRAP_ADMIN_EMAIL", "admin@urumi.local")
 BOOTSTRAP_ADMIN_KEY = os.getenv("BOOTSTRAP_ADMIN_KEY", "")
 SEED_SERVERS = json.loads(os.getenv("SEED_SERVERS", "[]"))
 CONNECT_TIMEOUT = float(os.getenv("UPSTREAM_TIMEOUT", "5"))

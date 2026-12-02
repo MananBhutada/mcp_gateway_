@@ -8,7 +8,7 @@ from app.routing.router import validate_url
 
 def test_key_hash_roundtrip():
     raw, h, pre = generate_key()
-    assert raw.startswith("MCP Gateway_live_") and h == hash_key(raw) and raw not in h
+    assert raw.startswith("urumi_live_") and h == hash_key(raw) and raw not in h
 
 
 def test_encrypt():
@@ -40,7 +40,7 @@ def test_production_config_fails_closed(monkeypatch):
     from app import config
     monkeypatch.setattr(config, "APP_ENV", "production")
     monkeypatch.setattr(config, "SECRET_KEY", "dev-secret-change-me")
-    monkeypatch.setattr(config, "DATABASE_URL", "sqlite:///./MCP Gateway.db")
+    monkeypatch.setattr(config, "DATABASE_URL", "sqlite:///./urumi.db")
     monkeypatch.setattr(config, "BOOTSTRAP_ADMIN_KEY", "")
     import pytest
     with pytest.raises(RuntimeError, match="SECRET_KEY"):

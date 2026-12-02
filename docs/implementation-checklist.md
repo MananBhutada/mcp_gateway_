@@ -45,10 +45,10 @@
 ## Reproducible verification commands
 
 ```powershell
-helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
-helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
-helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
-helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
+helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
+helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
+helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
+helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
 pytest -q tests/gateway
 pytest -q tests/woo_mcp
 npm --prefix dashboard ci

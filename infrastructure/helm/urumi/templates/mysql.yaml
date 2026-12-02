@@ -13,10 +13,10 @@ spec:
           image: mysql:8.0
           args: ["--default-authentication-plugin=mysql_native_password"]
           env:
-            - {name: MYSQL_ROOT_PASSWORD, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: mysql-root-password}}}
+            - {name: MYSQL_ROOT_PASSWORD, valueFrom: {secretKeyRef: {name: urumi-secrets, key: mysql-root-password}}}
             - {name: MYSQL_DATABASE, value: wordpress}
             - {name: MYSQL_USER, value: wordpress}
-            - {name: MYSQL_PASSWORD, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: mysql-password}}}
+            - {name: MYSQL_PASSWORD, valueFrom: {secretKeyRef: {name: urumi-secrets, key: mysql-password}}}
           ports: [{containerPort: 3306}]
           readinessProbe: {exec: {command: ["sh","-c","mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD"]}, initialDelaySeconds: 15, periodSeconds: 10}
           livenessProbe: {exec: {command: ["sh","-c","mysqladmin ping -uroot -p$MYSQL_ROOT_PASSWORD"]}, initialDelaySeconds: 45, periodSeconds: 20}

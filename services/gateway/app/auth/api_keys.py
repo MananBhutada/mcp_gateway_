@@ -2,7 +2,7 @@ import hmac, hashlib, secrets, base64
 from cryptography.fernet import Fernet
 from ..config import SECRET_KEY
 
-PREFIX = "gateway_live_"
+PREFIX = "urumi_live_"
 
 def hash_key(raw: str) -> str:
     return hmac.new(SECRET_KEY.encode(), raw.encode(), hashlib.sha256).hexdigest()

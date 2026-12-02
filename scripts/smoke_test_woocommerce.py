@@ -64,7 +64,7 @@ def main():
     print("2/4 Creating a disposable DRAFT product...")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
     product = call("POST", "/products", {
-        "name": f"MCP Gateway MCP Smoke Test {stamp}",
+        "name": f"Urumi MCP Smoke Test {stamp}",
         "type": "simple",
         "regular_price": "1.00",
         "status": "draft",

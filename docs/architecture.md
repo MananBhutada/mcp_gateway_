@@ -1,4 +1,4 @@
-# Architecture — MCP Gateway MCP Gateway
+# Architecture — Urumi MCP Gateway
 
 ## Components
 

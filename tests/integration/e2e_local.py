@@ -1,5 +1,5 @@
 """Local end-to-end check (no k8s): official MCP SDK client -> gateway /mcp -> upstreams.
-Usage: BASE=http://localhost:8000 KEY=MCP Gateway_live_... python tests/integration/e2e_local.py"""
+Usage: BASE=http://localhost:8000 KEY=urumi_live_... python tests/integration/e2e_local.py"""
 import asyncio, os, json, sys
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client

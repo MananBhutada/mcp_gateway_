@@ -12,13 +12,13 @@ spec:
         - name: postgres
           image: postgres:16-alpine
           env:
-            - {name: POSTGRES_DB, value: MCP Gateway}
-            - {name: POSTGRES_USER, value: MCP Gateway}
-            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: postgres-password}}}
+            - {name: POSTGRES_DB, value: urumi}
+            - {name: POSTGRES_USER, value: urumi}
+            - {name: POSTGRES_PASSWORD, valueFrom: {secretKeyRef: {name: urumi-secrets, key: postgres-password}}}
             - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
           ports: [{containerPort: 5432}]
-          readinessProbe: {exec: {command: ["pg_isready","-U","MCP Gateway"]}, periodSeconds: 10}
-          livenessProbe: {exec: {command: ["pg_isready","-U","MCP Gateway"]}, initialDelaySeconds: 30, periodSeconds: 20}
+          readinessProbe: {exec: {command: ["pg_isready","-U","urumi"]}, periodSeconds: 10}
+          livenessProbe: {exec: {command: ["pg_isready","-U","urumi"]}, initialDelaySeconds: 30, periodSeconds: 20}
           resources: {{ toYaml .Values.resources.db | nindent 12 }}
           volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
       volumes: [{name: data, persistentVolumeClaim: {claimName: postgres-data}}]

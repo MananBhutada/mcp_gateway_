@@ -28,7 +28,7 @@ def test_invitation_is_one_time_and_returns_member_key():
         accepted = accept_invitation(AcceptInviteIn(token=invite["invite_token"], name="New Member"), db)
         assert accepted["user"]["email"] == "new.member@example.com"
         assert accepted["user"]["role"] == "MEMBER"
-        assert accepted["api_key"].startswith("MCP Gateway_live_")
+        assert accepted["api_key"].startswith("urumi_live_")
 
         try:
             accept_invitation(AcceptInviteIn(token=invite["invite_token"]), db)

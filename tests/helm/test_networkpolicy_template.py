@@ -5,8 +5,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_mysql_ingress_is_limited_to_wordpress_and_setup_job():
-    policy = (ROOT / "infrastructure/helm/MCP Gateway/templates/networkpolicy.yaml").read_text()
-    wordpress = (ROOT / "infrastructure/helm/MCP Gateway/templates/wordpress.yaml").read_text()
+    policy = (ROOT / "infrastructure/helm/urumi/templates/networkpolicy.yaml").read_text()
+    wordpress = (ROOT / "infrastructure/helm/urumi/templates/wordpress.yaml").read_text()
 
     assert 'metadata: {name: allow-wordpress-to-mysql}' in policy
     assert 'metadata: {name: allow-wpsetup-to-mysql}' in policy
@@ -16,7 +16,7 @@ def test_mysql_ingress_is_limited_to_wordpress_and_setup_job():
 
 
 def test_egress_policies_cover_only_known_service_dependencies():
-    policy = (ROOT / "infrastructure/helm/MCP Gateway/templates/networkpolicy.yaml").read_text()
+    policy = (ROOT / "infrastructure/helm/urumi/templates/networkpolicy.yaml").read_text()
 
     for name in ("gateway", "dashboard", "woo-mcp", "wordpress", "wp-setup", "weather-mcp", "currency-mcp"):
         assert f'"name" "{name}" "selector"' in policy

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate 3/4/5 smoke test against a running gateway. Usage: KEY=... BASE=http://dashboard.MCP Gateway.local ./smoke.sh
+# Gate 3/4/5 smoke test against a running gateway. Usage: KEY=... BASE=http://dashboard.urumi.local ./smoke.sh
 set -euo pipefail
 BASE=${BASE:-http://localhost:8000}
 rpc(){ curl -s -X POST $BASE/mcp -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d "$1"; echo; }

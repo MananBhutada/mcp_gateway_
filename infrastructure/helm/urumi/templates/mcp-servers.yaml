@@ -18,11 +18,11 @@ spec:
           ports: [{containerPort: 8000}]
           {{- if eq $name "woo-mcp" }}
           env:
-            - {name: MCP_AUTH_TOKEN, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: woo-mcp-token}}}
+            - {name: MCP_AUTH_TOKEN, valueFrom: {secretKeyRef: {name: urumi-secrets, key: woo-mcp-token}}}
             - {name: WOO_BASE_URL, value: "http://wordpress"}
             - {name: WOO_HOST_HEADER, value: {{ $.Values.ingress.storeHost | quote }}}
-            - {name: WOO_CONSUMER_KEY, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: woo-ck}}}
-            - {name: WOO_CONSUMER_SECRET, valueFrom: {secretKeyRef: {name: MCP Gateway-secrets, key: woo-cs}}}
+            - {name: WOO_CONSUMER_KEY, valueFrom: {secretKeyRef: {name: urumi-secrets, key: woo-ck}}}
+            - {name: WOO_CONSUMER_SECRET, valueFrom: {secretKeyRef: {name: urumi-secrets, key: woo-cs}}}
           {{- end }}
           readinessProbe: {tcpSocket: {port: 8000}, initialDelaySeconds: 5, periodSeconds: 10}
           livenessProbe: {tcpSocket: {port: 8000}, initialDelaySeconds: 15, periodSeconds: 20}
