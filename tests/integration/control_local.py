@@ -9,7 +9,7 @@ def names(key): return sorted(t["name"] for t in rpc(key, "tools/list").json()["
 def ok(label, cond, extra=""): print(("PASS " if cond else "FAIL ") + label, extra); return cond
 res = []
 a = httpx.Client(base_url=BASE, headers=H(ADMIN), timeout=30)
-uid = a.post("/api/users", json={"email": f"b{int(time.time())}@urumi.local", "name": "Member B", "role": "MEMBER"}).json()["id"]
+uid = a.post("/api/users", json={"email": f"b{int(time.time())}@MCP Gateway.local", "name": "Member B", "role": "MEMBER"}).json()["id"]
 kb = a.post(f"/api/users/{uid}/keys").json()["api_key"]
 res.append(ok("member B key lists tools", len(names(kb)) > 0, len(names(kb))))
 res.append(ok("member cannot use admin API", httpx.get(f"{BASE}/api/users", headers=H(kb)).status_code == 403))
@@ -32,7 +32,7 @@ a.patch(f"/api/servers/{sid}", json={"enabled": True}); time.sleep(0.5)
 kid = next(k["id"] for u in a.get("/api/users").json() if u["id"] == uid for k in u["keys"])
 a.post(f"/api/keys/{kid}/revoke")
 res.append(ok("revoked key -> 401", rpc(kb, "tools/list").status_code == 401))
-res.append(ok("bad key -> 401", rpc("urumi_live_garbage", "tools/list").status_code == 401))
+res.append(ok("bad key -> 401", rpc("MCP Gateway_live_garbage", "tools/list").status_code == 401))
 # audit
 au = a.get("/api/audit?limit=50").json()
 res.append(ok("audit has rows with user/server/tool/duration", len(au) > 0 and all(k in au[0] for k in ("user", "server", "tool", "duration_ms", "success"))))
