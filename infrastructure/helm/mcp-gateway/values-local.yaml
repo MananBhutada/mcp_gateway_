@@ -1,0 +1,20 @@
+# Local-only disposable credentials for the demo cluster. Never reuse these in production.
+appEnv: development
+ingress:
+  className: traefik
+  storeHost: store.MCP Gateway.local
+  dashboardHost: dashboard.MCP Gateway.local
+llm:
+  baseUrl: https://openrouter.ai/api/v1
+  model: openrouter/free
+secrets:
+  mysqlRootPassword: local-root-only
+  mysqlPassword: local-wp-only
+  postgresPassword: local-pg-only
+  gatewaySecretKey: local-dev-secret-key-not-for-production-123456
+  bootstrapAdminKey: local-demo-bootstrap-key-not-for-reuse-123456789
+  wpAdminPassword: local-admin-only
+  wooConsumerKey: ck_local_demo_only
+  wooConsumerSecret: cs_local_demo_only
+  wooMcpToken: local-woo-mcp-token-only
+  llmApiKey: ""
