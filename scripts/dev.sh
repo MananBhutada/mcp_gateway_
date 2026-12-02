@@ -2,10 +2,10 @@
 # Local k3d bring-up: builds images, imports them, installs the chart.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-k3d cluster list urumi >/dev/null 2>&1 || k3d cluster create urumi -p "80:80@loadbalancer"
-for s in gateway woo-mcp weather-mcp currency-mcp; do docker build -t urumi/$s:latest services/$s; done
-docker build -t urumi/dashboard:latest dashboard
-k3d image import -c urumi urumi/gateway:latest urumi/woo-mcp:latest urumi/weather-mcp:latest urumi/currency-mcp:latest urumi/dashboard:latest
-helm upgrade --install urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml --set secrets.anthropicApiKey="${ANTHROPIC_API_KEY:-}"
-echo "Add to /etc/hosts:  127.0.0.1 store.urumi.local dashboard.urumi.local"
-echo "Dashboard: http://dashboard.urumi.local  (admin key = secrets.bootstrapAdminKey)"
+k3d cluster list gateway >/dev/null 2>&1 || k3d cluster create gateway -p "80:80@loadbalancer"
+for s in gateway woo-mcp weather-mcp currency-mcp; do docker build -t gateway/$s:latest services/$s; done
+docker build -t gateway/dashboard:latest dashboard
+k3d image import -c gateway gateway/gateway:latest gateway/woo-mcp:latest gateway/weather-mcp:latest gateway/currency-mcp:latest gateway/dashboard:latest
+helm upgrade --install gateway infrastructure/helm/gateway -f infrastructure/helm/gateway/values-local.yaml --set secrets.anthropicApiKey="${ANTHROPIC_API_KEY:-}"
+echo "Add to /etc/hosts:  127.0.0.1 store.gateway.local dashboard.gateway.local"
+echo "Dashboard: http://dashboard.gateway.local  (admin key = secrets.bootstrapAdminKey)"
