@@ -51,18 +51,18 @@ jobs:
         with:
           version: v3.16.4
       - name: Lint chart with local values
-        run: helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
+        run: helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
       - name: Lint chart with production values
-        run: helm lint infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
+        run: helm lint infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
       - name: Render local manifests
-        run: helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml > /tmp/urumi-local.yaml
+        run: helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml > /tmp/MCP Gateway-local.yaml
       - name: Render production manifests
-        run: helm template urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml > /tmp/urumi-prod.yaml
+        run: helm template MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml > /tmp/MCP Gateway-prod.yaml
       - name: Assert critical workloads and persistent storage render
         shell: bash
         run: |
           set -euo pipefail
-          for manifest in /tmp/urumi-local.yaml /tmp/urumi-prod.yaml; do
+          for manifest in /tmp/MCP Gateway-local.yaml /tmp/MCP Gateway-prod.yaml; do
             for required in "kind: Deployment" "kind: PersistentVolumeClaim" "kind: Ingress" "kind: Secret"; do
               grep -q "$required" "$manifest" || { echo "Missing rendered resource: $required in $manifest"; exit 1; }
             done
