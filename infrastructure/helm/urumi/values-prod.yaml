@@ -4,7 +4,7 @@ ingress:
   className: traefik
   storeHost: store.YOURDOMAIN.com
   dashboardHost: app.YOURDOMAIN.com
-  tlsSecret: urumi-tls
+  tlsSecret: MCP Gateway-tls
 wordpress:
   scheme: https
 llm:
@@ -15,15 +15,15 @@ storage: {className: local-path, mysql: 10Gi, wordpress: 10Gi, postgres: 5Gi}
 replicas: {gateway: 2, dashboard: 2, mcp: 1}
 images:
   pullPolicy: Always
-  gateway: ghcr.io/YOURUSER/urumi-gateway:0.1.0
-  dashboard: ghcr.io/YOURUSER/urumi-dashboard:0.1.0
-  wooMcp: ghcr.io/YOURUSER/urumi-woo-mcp:0.1.0
-  weatherMcp: ghcr.io/YOURUSER/urumi-weather-mcp:0.1.0
-  currencyMcp: ghcr.io/YOURUSER/urumi-currency-mcp:0.1.0
+  gateway: ghcr.io/YOURUSER/MCP Gateway-gateway:0.1.0
+  dashboard: ghcr.io/YOURUSER/MCP Gateway-dashboard:0.1.0
+  wooMcp: ghcr.io/YOURUSER/MCP Gateway-woo-mcp:0.1.0
+  weatherMcp: ghcr.io/YOURUSER/MCP Gateway-weather-mcp:0.1.0
+  currencyMcp: ghcr.io/YOURUSER/MCP Gateway-currency-mcp:0.1.0
 
 # Replace placeholders and provide unique values; never commit production secrets.
 # Example:
-# helm upgrade --install urumi ./infrastructure/helm/urumi -f ./infrastructure/helm/urumi/values-prod.yaml \
+# helm upgrade --install MCP Gateway ./infrastructure/helm/MCP Gateway -f ./infrastructure/helm/MCP Gateway/values-prod.yaml \
 #   --set-string secrets.gatewaySecretKey="$GATEWAY_SECRET_KEY" \
 #   --set-string secrets.bootstrapAdminKey="$BOOTSTRAP_ADMIN_KEY" \
 #   --set-string secrets.mysqlRootPassword="$MYSQL_ROOT_PASSWORD" \
