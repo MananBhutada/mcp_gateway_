@@ -33,7 +33,7 @@ async def lifespan(app):
     task.cancel()
 
 
-app = FastAPI(title="Urumi MCP Gateway", lifespan=lifespan)
+app = FastAPI(title="gateway MCP Gateway", lifespan=lifespan)
 app.include_router(mcp_api); app.include_router(admin_api); app.include_router(chat_api)
 
 
