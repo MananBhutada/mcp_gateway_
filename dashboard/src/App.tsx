@@ -82,7 +82,7 @@ export default function App() {
   useEffect(() => { if (getKey()) api("/api/me").then(setMe).catch(() => {}); }, []);
 
   if (!me && inviteToken) return <div style={{ padding: 40, fontFamily: "sans-serif", maxWidth: 520 }}>
-    <h2>Join Urumi Gateway</h2>
+    <h2>Join MCP Gateway Gateway</h2>
     <p>Complete your invitation to create your account and receive your API key.</p>
     <input style={{ width: "95%" }} placeholder="Your name" value={inviteName} onChange={e => setInviteName(e.target.value)} />
     {inviteError && <p style={{ color: "#a00" }}>{inviteError}</p>}
@@ -95,14 +95,14 @@ export default function App() {
     }}>{inviteBusy ? "Accepting..." : "Accept invitation"}</button>
   </div>;
 
-  if (!me) return <div style={{ padding: 40, fontFamily: "sans-serif" }}><h2>Urumi Gateway</h2>
-    <input style={{ width: 360 }} type="password" placeholder="API key (urumi_live_…)" value={k} onChange={e => setK(e.target.value)} />
+  if (!me) return <div style={{ padding: 40, fontFamily: "sans-serif" }}><h2>MCP Gateway Gateway</h2>
+    <input style={{ width: 360 }} type="password" placeholder="API key (MCP Gateway_live_…)" value={k} onChange={e => setK(e.target.value)} />
     <button onClick={() => { setKey(k); api("/api/me").then(setMe).catch(() => alert("invalid key")); }}>Sign in</button></div>;
 
   const admin = me.role === "ADMIN";
   const tabs = ["servers", "tools", ...(admin ? ["team", "audit"] : []), "chat"];
   return <div style={{ fontFamily: "sans-serif", maxWidth: 1000, margin: "20px auto" }}>
-    <h2>Urumi Gateway <small style={{ fontSize: 14 }}>— {me.email} [{me.role}] <button onClick={() => { setKey(""); setMe(null); }}>Sign out</button></small></h2>
+    <h2>MCP Gateway Gateway <small style={{ fontSize: 14 }}>— {me.email} [{me.role}] <button onClick={() => { setKey(""); setMe(null); }}>Sign out</button></small></h2>
     <div>{tabs.map(t => <button key={t} onClick={() => setTab(t)} style={{ fontWeight: tab === t ? "bold" : "normal", marginRight: 6 }}>{t}</button>)}</div><hr />
     {tab === "servers" && <Servers admin={admin} />}{tab === "tools" && <Tools />}{tab === "team" && <Team />}{tab === "audit" && <Audit />}{tab === "chat" && <Chat />}</div>;
 }
