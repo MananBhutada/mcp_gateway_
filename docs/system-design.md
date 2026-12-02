@@ -14,7 +14,7 @@ The gateway models users, API keys, upstream MCP servers, tool permissions, audi
 
 - **FastAPI gateway as MCP client and server.** The gateway exposes one authenticated `/mcp` endpoint to clients and acts as an MCP client to each registered upstream. This centralizes authentication, tool discovery, permission enforcement, routing, timeout handling, and audit events. All tool calls pass through this trust boundary.
 - **WooCommerce REST rather than WP-CLI or direct SQL.** `services/woo-mcp/app/woocommerce.py` sends requests to the WooCommerce REST API and signs them with the configured WooCommerce consumer key/secret. This uses WooCommerce's supported commerce API and business logic instead of bypassing it through database writes or shell commands.
-- **One Helm chart with environment values.** `infrastructure/helm/urumi` defines shared workloads and policies; `values-local.yaml` and `values-prod.yaml` supply environment-specific hosts, TLS secret, storage, image tags, replica counts, and secrets. Production uses the same chart templates as local deployment, with production-specific values and deploy-time secrets.
+- **One Helm chart with environment values.** `infrastructure/helm/MCP Gateway` defines shared workloads and policies; `values-local.yaml` and `values-prod.yaml` supply environment-specific hosts, TLS secret, storage, image tags, replica counts, and secrets. Production uses the same chart templates as local deployment, with production-specific values and deploy-time secrets.
 - **PostgreSQL for the control plane.** The chart provisions PostgreSQL and a PVC. The gateway models users, key hashes, server registry, permissions, invitations, and audit logs in SQLAlchemy. The store uses a separate MySQL database for WordPress/WooCommerce.
 - **Streamable HTTP.** `services/gateway/app/mcp/server.py` implements MCP JSON-RPC over HTTP at `/mcp` and describes the endpoint as stateless Streamable HTTP. Each request authenticates its bearer token; the upstream client opens a short-lived Streamable HTTP session for each list/call. This avoids gateway-side long-lived session affinity but requires clients to support the implemented protocol behavior.
 
@@ -35,18 +35,18 @@ The table lists differences visible between `values-local.yaml` and `values-prod
 | Setting | Local values | Production values | Operational consequence |
 |---|---|---|---|
 | Environment | `development` | `production` | Production config validation is enabled. |
-| Ingress hosts | `store.urumi.local`, `dashboard.urumi.local` | `store.YOURDOMAIN.com`, `app.YOURDOMAIN.com` placeholders | Replace placeholders and point DNS A records to the VPS public IP. |
+| Ingress hosts | `store.MCP Gateway.local`, `dashboard.MCP Gateway.local` | `store.YOURDOMAIN.com`, `app.YOURDOMAIN.com` placeholders | Replace placeholders and point DNS A records to the VPS public IP. |
 | Ingress class | `traefik` | Inherits `traefik` from shared defaults | The VPS needs the matching Ingress controller. |
-| TLS | No `tlsSecret` in local values | `urumi-tls` | Production values reference a TLS Secret but do not create it or install cert-manager. |
+| TLS | No `tlsSecret` in local values | `MCP Gateway-tls` | Production values reference a TLS Secret but do not create it or install cert-manager. |
 | WordPress scheme | Shared default `http` | `https` | TLS termination and forwarded-proto behavior must match the deployed ingress. |
 | LLM URL/model | OpenRouter `https://openrouter.ai/api/v1`, `openrouter/free` | Same | The provider key remains a Secret value; local values leave it empty. |
 | Storage class and sizes | No explicit class; MySQL 2Gi, WordPress 2Gi, PostgreSQL 1Gi | `local-path`; MySQL 10Gi, WordPress 10Gi, PostgreSQL 5Gi | The cluster needs a suitable provisioner and adequate disk capacity. |
 | Replica counts | Shared defaults: gateway 1, dashboard 1, MCP 1 | Gateway 2, dashboard 2, MCP 1 | Two gateway replicas have independent in-memory tool caches. |
-| Image references | `urumi/*:latest` | `ghcr.io/YOURUSER/urumi-*:0.1.0` placeholders | Build, push, and configure real registry paths/tags before deployment. |
+| Image references | `MCP Gateway/*:latest` | `ghcr.io/YOURUSER/MCP Gateway-*:0.1.0` placeholders | Build, push, and configure real registry paths/tags before deployment. |
 | Pull policy | `IfNotPresent` | `Always` | Production nodes pull the configured image tag. |
 | Resources | Shared `resources.small` / `resources.db` values | No override in `values-prod.yaml` | Production values do not define separate production resource limits. |
 
-**TLS status:** the chart renders Ingress TLS only when `ingress.tlsSecret` is non-empty. The production values name `urumi-tls`, but the supplied files do not create that Secret, configure cert-manager, or issue a certificate. TLS is a deployment prerequisite.
+**TLS status:** the chart renders Ingress TLS only when `ingress.tlsSecret` is non-empty. The production values name `MCP Gateway-tls`, but the supplied files do not create that Secret, configure cert-manager, or issue a certificate. TLS is a deployment prerequisite.
 
 ## Scaling note
 
@@ -59,19 +59,19 @@ Run from the repository root and choose the values file for the target environme
 Local update:
 
 ```powershell
-helm upgrade --install urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-local.yaml
-helm history urumi
+helm upgrade --install MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-local.yaml
+helm history MCP Gateway
 # Replace <REVISION> with the revision to restore:
-helm rollback urumi <REVISION>
+helm rollback MCP Gateway <REVISION>
 ```
 
 Production update (replace placeholders and provide the required secret overrides):
 
 ```powershell
-helm upgrade --install urumi infrastructure/helm/urumi -f infrastructure/helm/urumi/values-prod.yaml
-helm history urumi
+helm upgrade --install MCP Gateway infrastructure/helm/MCP Gateway -f infrastructure/helm/MCP Gateway/values-prod.yaml
+helm history MCP Gateway
 # Replace <REVISION> with the revision to restore:
-helm rollback urumi <REVISION>
+helm rollback MCP Gateway <REVISION>
 ```
 
 A Helm rollback restores a prior release revision. Check pods, Jobs, PVCs, Ingress, application behavior, and database compatibility after rollback. Do not delete PVCs as a rollback shortcut.
