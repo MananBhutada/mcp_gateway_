@@ -63,7 +63,7 @@ async def mcp_endpoint(request: Request, db: Session = Depends(get_db)):
         return JSONResponse({"jsonrpc": "2.0", "id": id_, "result": {
             "protocolVersion": version,
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "urumi-gateway", "version": "0.1.0"}}})
+            "serverInfo": {"name": "gateway-gateway", "version": "0.1.0"}}})
     if method in {"notifications/initialized", "notifications/cancelled", "notifications/progress", "notifications/roots/list_changed"}:
         return _err(id_, -32600, "Notification methods must not include an id")
     if method == "ping":
